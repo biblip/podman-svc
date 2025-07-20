@@ -2,34 +2,17 @@
 
 from PyInstaller.utils.hooks import collect_submodules
 
-
 a = Analysis(
     ['podman-svc.py'],
     pathex=[],
     binaries=[],
     datas=[],
     hiddenimports=[
-        # eventlet core
-        'eventlet',
-        'eventlet.hubs.epolls',
-        'eventlet.hubs.kqueue',
-        'eventlet.hubs.selects',
-        'eventlet.hubs.pyevent',
-        'eventlet.hubs.poll',
-        'eventlet.hubs.kqueue',
-        'eventlet.hubs',
-
-        # eventlet green modules
-        'eventlet.green.threading',
-        'eventlet.green.select',
-        'eventlet.green.socket',
-        'eventlet.green.ssl',
-
         # dnspython needed for eventlet DNS resolution
-    ] + collect_submodules('dns'),
+    ] + collect_submodules("eventlet") + collect_submodules('dns') + collect_submodules('OpenSSL'),
     hookspath=['.'],
     hooksconfig={},
-    runtime_hooks=[],
+    runtime_hooks=['runtime-hook-eventlet.py'],
     excludes=[],
     noarchive=False,
     optimize=0,

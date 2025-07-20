@@ -1,4 +1,10 @@
+# monkeypatch.py
 import os
+os.environ["EVENTLET_HUB"] = "selects"
+
+import eventlet
+eventlet.monkey_patch()
+
 import threading
 
 from flask import Flask, Blueprint, request, jsonify, current_app
@@ -17,7 +23,7 @@ from log_stream import LogStreamManager, StreamLogger
 app = Flask(__name__)
 CORS(app, origins=["http://localhost:2112", "http://127.0.0.1:2112", "http://local.shellaia.com:2112", "https://localhost:2112", "https://127.0.0.1:2112", "https://local.shellaia.com:2112"])
 app.config["SECRET_KEY"] = "secret!"
-socketio = SocketIO(app, cors_allowed_origins="*")
+socketio = SocketIO(app, cors_allowed_origins="*", async_mode="threading")
 stream_manager = LogStreamManager(socketio)
 podman_bp = Blueprint("podman", __name__)
 service = get_container_runtime("docker", "docker")

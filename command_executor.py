@@ -24,7 +24,12 @@ class CommandExecutor:
     DEFAULT_TIMEOUT = 30  # seconds
 
     def __init__(self):
-        self.loop = asyncio.get_event_loop()
+        try:
+            self.loop = asyncio.get_running_loop()
+        except RuntimeError:
+            self.loop = asyncio.new_event_loop()
+            asyncio.set_event_loop(self.loop)
+
         self.executor = concurrent.futures.ThreadPoolExecutor(
             max_workers=self.MAX_IO_THREADS,
             thread_name_prefix="cmd-io-"

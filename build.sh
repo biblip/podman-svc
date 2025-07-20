@@ -15,4 +15,7 @@ rm -rf build/ $DIST_DIR/ __pycache__/
 
 # Build with PyInstaller
 #pyinstaller --additional-hooks-dir=. --onefile "$SCRIPT_NAME" --paths "$LIB_PATH" --distpath "$DIST_DIR"
-pyinstaller podman-svc.spec --distpath "$DIST_DIR"
+
+
+#pyinstaller podman-svc.spec --distpath "$DIST_DIR"
+python -m nuitka --standalone podman-svc.py
