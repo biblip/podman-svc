@@ -18,4 +18,13 @@ rm -rf build/ $DIST_DIR/ __pycache__/
 
 
 #pyinstaller podman-svc.spec --distpath "$DIST_DIR"
-python -m nuitka --standalone podman-svc.py
+#python -m nuitka --standalone podman-svc.py
+#python -m nuitka --windows-uac-admin --windows-company-name="Shellaia" --windows-product-name="PodmanSvc" --standalone podman-svc.py
+
+python -m nuitka podman-svc.py \
+  --standalone \
+  --windows-uac-admin \
+  --windows-company-name="Shellaia" \
+  --windows-product-name="PodmanSvc" \
+  --windows-product-version="1.0.0" \
+  --windows-file-version="1.0.0.0"
